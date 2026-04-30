@@ -1,0 +1,65 @@
+package Caso_t1;
+
+public class Trabajador {
+    private String nombre;
+    private String dni;
+    private String tipo;
+    private String sistemaPension;
+    private double sueldoBase;
+    private boolean tieneHijos;
+    private String turno;
+    public Trabajador(String nombre, String dni, String tipo,
+                      String sistemaPension, double sueldoBase,
+                      boolean tieneHijos, String turno) throws Exception {
+
+        if (!validarDNI(dni)) {
+            throw new Exception("DNI inválido. Debe tener 8 u 11 dígitos.");
+        }
+
+        this.nombre = nombre;
+        this.dni = dni;
+        this.tipo = tipo;
+        this.sistemaPension = sistemaPension;
+        this.sueldoBase = sueldoBase;
+        this.tieneHijos = tieneHijos;
+        this.turno = turno;
+    }
+
+    private boolean validarDNI(String dni) {
+        return dni.matches("\\d{8}") || dni.matches("\\d{11}");
+    }
+
+    public double calcularSueldo() {
+        double descuento = 0;
+
+        switch (sistemaPension.toUpperCase()) {
+            case "AFP_INTEGRA": descuento = 0.121; break;
+            case "AFP_PRIMA": descuento = 0.125; break;
+            case "AFP_HABITAT": descuento = 0.127; break;
+            case "ONP": descuento = 0.13; break;
+            default: descuento = 0;
+        }
+
+        double sueldo = sueldoBase - (sueldoBase * descuento);
+
+        // Bonos solo para dependientes
+        if (tipo.equalsIgnoreCase("DEPENDIENTE")) {
+            if (tieneHijos) {
+                sueldo += 100;
+            }
+            if (turno.equalsIgnoreCase("NOCHE")) {
+                sueldo += 150;
+            }
+        }
+
+        return sueldo;
+    }
+
+    @Override
+    public String toString() {
+        return "Nombre: " + nombre +
+               " | DNI: " + dni +
+               " | Tipo: " + tipo +
+               " | Sueldo Final: " + calcularSueldo();
+    }
+}
