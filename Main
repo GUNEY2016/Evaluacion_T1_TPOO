@@ -1,0 +1,72 @@
+package Caso_t1;
+
+import java.util.Scanner;
+
+public class Main 
+{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Controlador ctrl = new Controlador();
+
+        int opcion;
+
+        do {
+            System.out.println("\n-_-_-_-_-_-_-_ MENU DE REGISTRO3 _-_-_-_-_-_-_-\n");
+            System.out.println("[1] Agregar trabajador");
+            System.out.println("[2] Listar trabajadores");
+            System.out.println("[3] Salir");
+            System.out.print("\nSeleccione una opcion: ");
+            opcion = sc.nextInt();
+            sc.nextLine();
+
+            try {
+                switch (opcion) {
+                    case 1:
+                        System.out.print("Nombre y apellidos: ");
+                        String nombre = sc.nextLine();
+
+                        System.out.print("DNI: ");
+                        String dni = sc.nextLine();
+
+                        System.out.print("Tipo (DEPENDIENTE/LOCACION): ");
+                        String tipo = sc.nextLine();
+
+                        System.out.print("Sistema Pension (AFP_INTEGRA, AFP_PRIMA, AFP_HABITAT, ONP): ");
+                        String pension = sc.nextLine();
+
+                        System.out.print("Sueldo Base: ");
+                        double sueldo = sc.nextDouble();
+
+                        System.out.print("Tiene hijos(True - false): ");
+                        boolean hijos = sc.nextBoolean();
+                        sc.nextLine();
+
+                        System.out.print("Turno(Dia - Noche): ");
+                        String turno = sc.nextLine();
+
+                        Trabajador t = new Trabajador(nombre, dni, tipo, pension, sueldo, hijos, turno);
+                        ctrl.agregarTrabajador(t);
+
+                        System.out.println("----- Trabajador agregado correctamente -----");
+                        break;
+
+                    case 2:
+                        ctrl.listarTrabajadores();
+                        break;
+
+                    case 3:
+                        System.out.println("Saliendo del sistema...");
+                        break;
+
+                    default:
+                        System.out.println("!! Opción inválida !!1");
+                }
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+
+        } while (opcion != 3);
+
+        sc.close();
+    }
+}
