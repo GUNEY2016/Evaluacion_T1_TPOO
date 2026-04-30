@@ -1,0 +1,21 @@
+package Caso_t1;
+
+import java.util.ArrayList;
+
+public class Controlador {
+    private ArrayList<Trabajador> lista = new ArrayList<>();
+
+    public void agregarTrabajador(Trabajador t) {
+        lista.add(t);
+    }
+
+    public void listarTrabajadores() {
+        if (lista.isEmpty()) {
+            System.out.println("No hay trabajadores registrados.");
+        } else {
+            for (Trabajador t : lista) {
+                System.out.println(t);
+            }
+        }
+    }
+}
